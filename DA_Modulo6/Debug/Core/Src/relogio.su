@@ -1,3 +1,0 @@
-../Core/Src/relogio.c:10:6:relogio_ajusta	40	static
-../Core/Src/relogio.c:16:10:relogio_agora_ms	24	static
-../Core/Src/relogio.c:21:5:relogio_sincronizado	4	static
