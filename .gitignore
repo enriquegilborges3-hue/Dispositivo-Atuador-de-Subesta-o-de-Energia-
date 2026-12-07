@@ -1,0 +1,28 @@
+# ---- STM32CubeIDE ----
+.metadata/
+**/Debug/
+**/Release/
+*.o
+*.d
+*.su
+*.elf
+*.map
+*.list
+*.bin
+*.hex
+
+# ---- Arduino / ESP8266 ----
+**/credenciais.h
+build/
+
+# ---- Python ----
+__pycache__/
+*.pyc
+
+# ---- Temporários ----
+~$*
+*.tmp
+*.bak
+Thumbs.db
+desktop.ini
+.DS_Store
