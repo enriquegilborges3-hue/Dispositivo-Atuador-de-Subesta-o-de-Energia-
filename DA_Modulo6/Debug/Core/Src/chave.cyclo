@@ -1,0 +1,13 @@
+../Core/Inc/cronometro.h:19:24:cron_ciclos	1
+../Core/Src/chave.c:26:13:bobinas_desliga	1
+../Core/Src/chave.c:33:13:rele_pulso	2
+../Core/Src/chave.c:45:6:chave_inicia	4
+../Core/Src/chave.c:67:6:chave_tarefa	3
+../Core/Src/chave.c:77:13:salva_backup	1
+../Core/Src/chave.c:85:11:chave_comando	7
+../Core/Src/chave.c:106:13:chave_estado	1
+../Core/Src/chave.c:107:13:chave_ciclos_bobina	1
+../Core/Src/chave.c:108:13:chave_modo	1
+../Core/Src/chave.c:110:13:txt_estado	3
+../Core/Src/chave.c:119:13:txt_modo	2
+../Core/Src/chave.c:124:13:txt_resultado	3

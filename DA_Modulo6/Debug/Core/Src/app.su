@@ -1,0 +1,16 @@
+../Core/Src/app.c:88:16:m2_perdido	8	static
+../Core/Src/app.c:98:13:cabecalho	32	static
+../Core/Src/app.c:110:13:envia	16	static
+../Core/Src/app.c:117:13:envia_heartbeat	184	static
+../Core/Src/app.c:127:13:envia_estado	280	static
+../Core/Src/app.c:143:13:envia_confirmacao	376	static
+../Core/Src/app.c:167:13:e7_descartar	8	static
+../Core/Src/app.c:175:13:e6_executar_comando	128	static
+../Core/Src/app.c:217:13:e5_validar_pacote	32	static
+../Core/Src/app.c:234:13:trata_linha	72	static
+../Core/Src/app.c:255:13:periodicos	8	static
+../Core/Src/app.c:265:13:regra_inicial	16	static
+../Core/Src/app.c:277:13:leds_tarefa	24	static
+../Core/Src/app.c:325:13:mudar_estado	16	static
+../Core/Src/app.c:340:6:app_inicia	8	static
+../Core/Src/app.c:359:6:app_loop	8	static

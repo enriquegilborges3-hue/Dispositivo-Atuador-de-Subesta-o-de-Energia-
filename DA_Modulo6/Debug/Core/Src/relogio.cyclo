@@ -1,0 +1,3 @@
+../Core/Src/relogio.c:10:6:relogio_ajusta	1
+../Core/Src/relogio.c:16:10:relogio_agora_ms	1
+../Core/Src/relogio.c:21:5:relogio_sincronizado	1
