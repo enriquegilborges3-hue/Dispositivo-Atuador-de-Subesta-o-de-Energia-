@@ -10,12 +10,12 @@
 
 #include "saidas.h"
 
-// Para quem o DA envia. Em teste, todos apontam para o PC que roda o
-// servidor_teste.py (IP_PC, no config.h).
+// Para quem o DA envia: cada módulo roda em um notebook diferente, então
+// cada receptor tem o seu IP (IP_M2/IP_M3/IP_M4, no config.h).
 static Receptor receptores[N_RECEPTORES] = {
-  { "M2", IP_PC, 5200 },
-  { "M3", IP_PC, 5300 },
-  { "M4", IP_PC, 5400 },
+  { "M2", IP_M2, 5200 },
+  { "M3", IP_M3, 5300 },
+  { "M4", IP_M4, 5400 },
 };
 
 static WiFiClient saida[N_RECEPTORES];        // conexão de saída com cada receptor

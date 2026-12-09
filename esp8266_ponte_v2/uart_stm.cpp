@@ -49,3 +49,12 @@ void uartEnviarStatus(bool conectado) {
     Serial.println("S:WIFI=0");
   }
 }
+
+// Manda ao STM32 o horário NTP:  T:<epoch_ms>  (ex.: T:1796731200123)
+// Impresso em duas partes (segundos + 3 dígitos de ms) porque o printf do
+// ESP8266 não é garantido com inteiros de 64 bits (%llu).
+void uartEnviarHorario(uint64_t epochMs) {
+  unsigned long seg = (unsigned long)(epochMs / 1000);   // cabe em 32 bits até 2106
+  unsigned int  ms  = (unsigned int)(epochMs % 1000);
+  Serial.printf("T:%lu%03u\n", seg, ms);
+}

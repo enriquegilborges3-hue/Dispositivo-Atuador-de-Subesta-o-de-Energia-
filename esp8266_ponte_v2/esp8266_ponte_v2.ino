@@ -12,17 +12,19 @@
  * PROTOCOLO DE LINHAS NA UART (cada linha termina em \n)
  *   ESP -> STM32:  R:<json>       pacote recebido pela porta 5600
  *                  S:WIFI=1/0     rede disponível / indisponível
- *                  T:<epoch_ms>   horário NTP (Etapa 4, adiada: o grupo não usa)
+ *                  T:<epoch_ms>   horário NTP (UTC), a cada 1 s depois de sincronizar
  *   STM32 -> ESP:  B:<json>       pacote a enviar aos Módulos 2, 3 e 4
  *
  * ESTADOS DA REDE (mesmos nomes da máquina de estados do DA no TR-06)
  *   E1 (setup)       -> configura Serial e Wi-Fi; entra no E2
  *   E2_SEM_REDE      -> sem Wi-Fi; S:WIFI=0 na entrada e a cada 1 s;
  *                       espera a rede (o núcleo do ESP reconecta sozinho)
- *   E3_CONFIGURANDO  -> Wi-Fi subiu; abre o servidor 5600 (NTP entraria aqui)
+ *   E3_CONFIGURANDO  -> Wi-Fi subiu; abre o servidor 5600 e liga o cliente NTP
  *   E4_OPERACAO      -> S:WIFI=1 na entrada e a cada 1 s; atende o servidor
  *                       (E8: slots, keepalive, despejo) e as saídas (E9)
  *   A UART é lida em TODOS os estados (o buffer da Serial nunca enche).
+ *   O T: também sai em todos os estados: depois de sincronizar, o ESP conta
+ *   o tempo sozinho, mesmo se o Wi-Fi cair.
  *
  *        rede detectada            servidor aberto
  *   E2 ------------------> E3 -------------------> E4
@@ -35,13 +37,14 @@
  *   uart_stm.h/.cpp  comunicação com o STM32 (linhas R:/S:/B:)
  *   servidor.h/.cpp  servidor TCP 5600: slots, keepalive e despejo (E8)
  *   saidas.h/.cpp    conexões com M2, M3 e M4: reconexão e envio (E9)
- *   (próximo: relogio.h/.cpp, NTP)
+ *   relogio.h/.cpp  horário NTP e linha T: ao STM32
  *
  * HISTÓRICO DE TESTES
  *   Etapa 1 (nov/2026): TCP <-> Serial nos dois sentidos; ping em rede
  *   doméstica: mín 2 ms, média 5 ms, máx 41 ms, 1% de perda.
  *   05/12/2026: refatoração em módulos + máquina de estados validada com
  *   Packet Sender (R:) e servidor_teste.py (B: -> M2, M3 e M4).
+ *   08/12/2026: NTP (relogio.cpp) + linha T:<epoch_ms> para o STM32.
  *
  * LIGAÇÃO COM A BLACK PILL (STM32F411)
  *   ESP TX (GPIO1) -> PA10 (USART1_RX)
@@ -63,6 +66,7 @@
 #include "uart_stm.h"
 #include "servidor.h"
 #include "saidas.h"
+#include "relogio.h"
 
 /* =============================================================================
  * MÁQUINA DE ESTADOS DA REDE
@@ -172,7 +176,7 @@ void loop() {
     // E3 — configuração da rede (dura uma volta do loop)
     case E3_CONFIGURANDO:
       servidorIniciar();                        // abre a porta 5600 (só na 1ª vez)
-      // (NTP: configTime() entraria aqui — Etapa 4, adiada)
+      relogioIniciar();                         // liga o cliente NTP (só na 1ª vez)
       mudarEstado(E4_OPERACAO);
       break;
 
@@ -192,6 +196,9 @@ void loop() {
   // Sem rede, os B: não têm para onde ir (saidasEnviar só envia aos
   // conectados), mas o buffer da Serial continua sendo esvaziado.
   uartLer();
+
+  // ---------- Horário: T:<epoch_ms> ao STM32 a cada 1 s (todos os estados) ----------
+  relogioAtender();
 
   // ---------- Diagnóstico (descomentar para testes) ----------
   /*
